@@ -55,4 +55,45 @@ void setup() {
   pinMode(ledPin, OUTPUT);
 
   delay(2000);
+  // Connect to WiFi 
 
+  connectWiFi(); 
+
+} 
+// ---------------- WIFI CONNECTION ---------------- 
+
+ 
+
+void connectWiFi() { 
+
+ 
+
+  Serial.println("Connecting to WiFi..."); 
+
+ 
+
+  lcd.clear(); 
+
+  lcd.setCursor(0, 0); 
+
+  lcd.print("Connecting WiFi"); 
+
+ 
+
+  while (WiFi.begin(SSID, PASS) != WL_CONNECTED) { 
+
+ 
+
+    Serial.println("Trying again..."); 
+
+ 
+
+    lcd.setCursor(0, 1); 
+
+    lcd.print("Please wait     "); 
+
+ 
+
+    delay(5000); 
+
+  } 
