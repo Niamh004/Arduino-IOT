@@ -39,4 +39,20 @@ WiFiClient client;
  unsigned long lastUpload = 0; 
 const unsigned long uploadInterval = 20000; 
 
- 
+ // ---------------- SETUP ----------------
+
+void setup() {
+
+  Serial.begin(9600);
+
+  // Start LCD
+  lcd.begin(16, 2);
+  lcd.setRGB(0, 150, 255);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Fridge Monitor");
+
+  pinMode(ledPin, OUTPUT);
+
+  delay(2000);
+
