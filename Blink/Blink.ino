@@ -16,3 +16,12 @@ const char* writeApiKey = "M11L78ORTEBU94QM";
  // ThingSpeak server
 const char* server = "api.thingspeak.com";
 
+// ---------------- SENSOR SETTINGS ----------------
+
+rgb_lcd lcd;
+
+const int sensorPin = A1;
+const int lightSensorPin = A0;
+const int ledPin = 2;
+
+const int lightThreshold = 100;
