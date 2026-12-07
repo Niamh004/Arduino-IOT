@@ -195,3 +195,19 @@ void uploadToThingSpeak(float temperature, int light, int door) {
     client.println(postData);
 
     Serial.println("Data sent to ThingSpeak!");
+ // Read server response 
+    unsigned long timeout = millis(); 
+    while (client.connected() && millis() - timeout < 5000) { 
+      while (client.available()) { 
+        String response = client.readStringUntil('\n'); 
+        Serial.println(response); 
+        timeout = millis(); 
+      } 
+    } 
+
+    client.stop(); 
+  } else { 
+    Serial.println("ThingSpeak connection failed!"); 
+  } 
+
+} 
