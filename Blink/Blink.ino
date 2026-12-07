@@ -5,3 +5,6 @@
 #include "Arduino_secret.h"
 
 // ---------------- WIFI SETTINGS ----------------
+
+char SSID[] = SECRET_SSID; 
+char PASS[] = SECRET_PASS; 
