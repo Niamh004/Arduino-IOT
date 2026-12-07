@@ -23,5 +23,10 @@ rgb_lcd lcd;
 const int sensorPin = A1;
 const int lightSensorPin = A0;
 const int ledPin = 2;
-
 const int lightThreshold = 100;
+
+// Grove Temperature Sensor v1.3 
+
+const float BETA = 3975.0; 
+const float R0 = 10000.0; 
+const float T0 = 298.15;
