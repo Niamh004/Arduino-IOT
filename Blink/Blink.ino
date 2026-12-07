@@ -92,5 +92,28 @@ void connectWiFi() {
 
   delay(2000);
 }
+// ---------------- MAIN LOOP ---------------- 
 
+ 
+
+void loop() { 
+
+  // Check WiFi connection 
+
+  if (WiFi.status() != WL_CONNECTED) { 
+
+    connectWiFi(); 
+
+  } 
+  // Read temperature 
+
+  int reading = analogRead(sensorPin); 
+  if (reading <= 0 || reading >= 1023) { 
+
+    lcd.setCursor(0, 0); 
+    lcd.print("Sensor Error    "); 
+    Serial.println("Temperature sensor error"); 
+    delay(1000); 
+    return; 
+  } 
 
