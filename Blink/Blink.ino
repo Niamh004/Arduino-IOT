@@ -8,3 +8,9 @@
 
 char SSID[] = SECRET_SSID; 
 char PASS[] = SECRET_PASS; 
+
+// ThingSpeak Write API Key 
+
+const char* writeApiKey = "M11L78ORTEBU94QM"; 
+
+ 
