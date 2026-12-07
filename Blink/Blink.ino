@@ -65,35 +65,32 @@ void setup() {
  
 
 void connectWiFi() { 
-
- 
-
   Serial.println("Connecting to WiFi..."); 
 
- 
-
   lcd.clear(); 
-
   lcd.setCursor(0, 0); 
-
   lcd.print("Connecting WiFi"); 
-
  
-
   while (WiFi.begin(SSID, PASS) != WL_CONNECTED) { 
 
- 
-
     Serial.println("Trying again..."); 
-
- 
-
     lcd.setCursor(0, 1); 
-
     lcd.print("Please wait     "); 
-
- 
-
+   
     delay(5000); 
 
   } 
+
+  Serial.println("WiFi Connected!");
+
+  Serial.print("IP Address: ");
+  Serial.println(WiFi.localIP());
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("WiFi Connected!");
+
+  delay(2000);
+}
+
+
