@@ -30,3 +30,7 @@ const int lightThreshold = 100;
 const float BETA = 3975.0; 
 const float R0 = 10000.0; 
 const float T0 = 298.15;
+
+// ---------------- WIFI SETTINGS ----------------
+
+WiFiClient client;
