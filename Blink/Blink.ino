@@ -13,4 +13,6 @@ char PASS[] = SECRET_PASS;
 
 const char* writeApiKey = "M11L78ORTEBU94QM"; 
 
- 
+ // ThingSpeak server
+const char* server = "api.thingspeak.com";
+
