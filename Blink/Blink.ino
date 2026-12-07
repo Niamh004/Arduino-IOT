@@ -164,3 +164,34 @@ void loop() {
   } 
   delay(1000); 
 }
+// ---------------- THINGSPEAK UPLOAD ----------------
+
+void uploadToThingSpeak(float temperature, int light, int door) {
+
+  Serial.println("Uploading to ThingSpeak...");
+
+  if (client.connect(server, 80)) {
+
+    // Send HTTP request
+    String postData = "api_key=";
+    postData += writeApiKey;
+
+    postData += "&field1=";
+    postData += String(temperature, 2);
+
+    postData += "&field2=";
+    postData += String(light);
+
+    postData += "&field3=";
+    postData += String(door);
+
+    client.println("POST /update HTTP/1.1");
+    client.println("Host: api.thingspeak.com");
+    client.println("Connection: close");
+    client.println("Content-Type: application/x-www-form-urlencoded");
+    client.print("Content-Length: ");
+    client.println(postData.length());
+    client.println();
+    client.println(postData);
+
+    Serial.println("Data sent to ThingSpeak!");
