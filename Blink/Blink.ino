@@ -116,4 +116,51 @@ void loop() {
     delay(1000); 
     return; 
   } 
+ // Display temperature on LCD 
 
+  lcd.setCursor(0, 0); 
+
+  lcd.print("Temperature:    "); 
+
+ 
+
+  lcd.setCursor(0, 1); 
+
+  lcd.print(temperatureC, 1); 
+
+  lcd.print((char)223); 
+
+  lcd.print("C "); 
+
+ 
+
+  if (doorStatus == 1) { 
+
+    lcd.print("OPEN "); 
+
+  } else { 
+
+    lcd.print("CLOSED"); 
+
+  } 
+  // Print readings to Serial Monitor 
+
+  Serial.print("Temperature: "); 
+
+  Serial.print(temperatureC, 1); 
+
+  Serial.println(" C"); 
+  Serial.print("Light reading: "); 
+  Serial.println(lightValue); 
+  Serial.print("Door status: "); 
+  Serial.println(doorStatus == 1 ? "OPEN" : "CLOSED"); 
+
+  // Upload to ThingSpeak every 20 seconds 
+
+  if (millis() - lastUpload >= uploadInterval) { 
+
+    uploadToThingSpeak(temperatureC, lightValue, doorStatus); 
+    lastUpload = millis(); 
+  } 
+  delay(1000); 
+}
