@@ -34,3 +34,9 @@ const float T0 = 298.15;
 // ---------------- WIFI SETTINGS ----------------
 
 WiFiClient client;
+// ---------------- TIMING ---------------- 
+
+ unsigned long lastUpload = 0; 
+const unsigned long uploadInterval = 20000; 
+
+ 
